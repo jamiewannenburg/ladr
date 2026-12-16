@@ -94,6 +94,40 @@ if(PROVER9)
         TEST prover_test1 PROPERTY PASS_REGULAR_EXPRESSION "THEOREM PROVED"
                                    "Exiting with 1 proof" "max_proofs"
     )
+    # ladr_to_tptp must remap predicate <= in FOF as well as CNF (not leave infix <=).
+    set(_le_in "${CMAKE_CURRENT_LIST_DIR}/prover9.examples/partial_order_le.in")
+    if(WIN32)
+        file(
+            GENERATE
+            OUTPUT "${CMAKE_BINARY_DIR}/ladr_ctest_ladr_to_tptp_le_$<CONFIG>.cmd"
+            CONTENT
+                "@echo off\r\n\"$<SHELL_PATH:$<TARGET_FILE:ladr_to_tptp>>\" < \"$<SHELL_PATH:${_le_in}>\"\r\n"
+        )
+        add_test(
+            NAME ladr_to_tptp_le_test
+            COMMAND
+                "${CMAKE_COMMAND}" -E chdir "${CMAKE_BINARY_DIR}" cmd /c
+                "ladr_ctest_ladr_to_tptp_le_$<CONFIG>.cmd"
+        )
+    else()
+        add_test(
+            NAME ladr_to_tptp_le_test
+            COMMAND sh -c "\"$<TARGET_FILE:ladr_to_tptp>\" < \"${_le_in}\""
+        )
+    endif()
+    set_property(
+        TEST ladr_to_tptp_le_test
+        PROPERTY PASS_REGULAR_EXPRESSION
+                 "tptp0\\(A,A\\)"
+                 "tptp0\\(X0,X1\\)"
+                 "tptp0\\(a,b\\)"
+    )
+    set_property(
+        TEST ladr_to_tptp_le_test
+        PROPERTY FAIL_REGULAR_EXPRESSION
+                 "X[0-9]+ <= X[0-9]+"
+                 "a <= b"
+    )
 endif()
 
 if(APPS)
