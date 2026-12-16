@@ -49,4 +49,6 @@ Term replace_bad_syms_term(Term t, I2list map);
 
 Term replace_bad_tptp_syms_form(Term t, LADR_BOOL clausal, I2list map);
 
+Term tptp_impby_to_le(Term t, LADR_BOOL clausal);
+
 #endif  /* conditional compilation of whole file */
