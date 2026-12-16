@@ -1,3 +1,10 @@
+-------- LADR 0.0.9 ----------
+
+December 16, 2026.
+	Ladr_to_tptp.  Binary relation predicates such as <= were left as
+	infix in FOF formulas (CNF was remapped to tptpN).  Fixed by keeping
+	LADR <- through symbol repair and rewriting to TPTP <= afterward.
+
 -------- LADR 2009-11A ----------
 
 November 4, 2009.

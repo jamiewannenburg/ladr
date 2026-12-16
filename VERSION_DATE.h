@@ -1,3 +1,2 @@
-#define PROGRAM_DATE     "May 2025"
-#define PROGRAM_VERSION  "2025-05A"
-
+#define PROGRAM_DATE     "December 2026"
+#define PROGRAM_VERSION  "0.0.9"

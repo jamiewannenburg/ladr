@@ -21,7 +21,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 
-project(ladr)
+project(ladr VERSION 0.0.9)
 
 if(MSVC)
   add_compile_options($<$<COMPILE_LANGUAGE:C>:/experimental:c11atomics>)
